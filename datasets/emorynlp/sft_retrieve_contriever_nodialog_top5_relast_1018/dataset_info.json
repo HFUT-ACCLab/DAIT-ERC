@@ -1,0 +1,11 @@
+{
+  "emorynlp_train":{
+    "file_name":"full_content_train.json"
+  },
+  "emorynlp_eval":{
+    "file_name":"full_content_dev.json"
+  },
+  "emorynlp_test":{
+    "file_name":"full_content_test.json"
+  }
+}

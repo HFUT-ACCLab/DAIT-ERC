@@ -1,0 +1,30 @@
+### model
+model_name_or_path: path/to/Meta-Llama-3.1-8B-Instruct
+
+stage: sft
+do_predict: true
+finetuning_type: lora
+
+
+### dataset
+eval_dataset: meld_test
+dataset_dir: path/to/datasets/meld/sft_retrieve_contriever_nodialog_top5_relast_1018
+cutoff_len: 8192
+template: llama3
+# enable_thinking: false
+overwrite_cache: true
+preprocessing_num_workers: 8 #16
+
+# ### generate
+do_sample: False
+temperature: 1.0
+top_p: 1.0
+
+### output
+output_dir: path/to/result_save/predict/meld_inference_contriever_instance_top5_prompt
+overwrite_output_dir: true
+
+### eval
+per_device_eval_batch_size: 1
+predict_with_generate: true
+# ddp_timeout: 180000000

@@ -1,0 +1,33 @@
+### model
+model_name_or_path: path/to/Meta-Llama-3.1-8B-Instruct
+
+
+### method
+stage: sft
+do_predict: true
+# do_eval: true
+finetuning_type: lora
+
+
+### dataset
+eval_dataset: emorynlp_test
+dataset_dir: path/to/datasets/emorynlp/sft_retrieve_contriever_nodialog_top5_relast_1018
+template: llama3
+# enable_thinking: false
+cutoff_len: 8192
+overwrite_cache: true
+preprocessing_num_workers: 8 #16
+
+# ### generate
+do_sample: False
+temperature: 1.0
+top_p: 1.0
+
+### output
+output_dir: path/to/result_save/predict/emorynlp_contriever_instance_top5_prompt
+overwrite_output_dir: true
+
+### eval
+per_device_eval_batch_size: 1
+predict_with_generate: true
+# ddp_timeout: 180000000

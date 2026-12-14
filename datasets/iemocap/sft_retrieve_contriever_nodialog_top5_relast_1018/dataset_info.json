@@ -1,0 +1,11 @@
+{
+  "iemocap_train":{
+    "file_name":"full_content_train.json"
+  },
+  "iemocap_eval":{
+    "file_name":"full_content_dev.json"
+  },
+  "iemocap_test":{
+    "file_name":"full_content_test.json"
+  }
+}

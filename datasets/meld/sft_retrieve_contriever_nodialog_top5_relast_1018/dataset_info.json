@@ -1,0 +1,11 @@
+{
+  "meld_train":{
+    "file_name":"full_content_train.json"
+  },
+  "meld_eval":{
+    "file_name":"full_content_dev.json"
+  },
+  "meld_test":{
+    "file_name":"full_content_test.json"
+  }
+}
