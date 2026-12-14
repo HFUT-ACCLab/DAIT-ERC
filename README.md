@@ -67,8 +67,6 @@ Each file is a JSON array with string fields `instruction`, `input`, and `output
 
 ## Train with LoRA
 
-In `my_sft/meld_sft_contriever_nodialog.yaml`, ensure the output setting is written as `output_dir: path/to/result_save/meld/contriever_instance_top5_prompt/`, with a space after the colon. The original archived line needs this correction before the YAML can load.
-
 The provided settings use the `llama3` template, BF16 training, three epochs, a learning rate of `1e-4`, cosine decay, a warmup ratio of `0.1`, a per-device batch size of `1`, and eight gradient accumulation steps. On one GPU this gives an effective batch size of eight. The bundled code defaults to LoRA rank 8 and alpha 16, and the YAML targets all supported linear layers. The example below sets those defaults explicitly.
 
 ```bash
@@ -88,7 +86,7 @@ The training cutoff in the supplied YAML files is 2,048 tokens for IEMOCAP and 1
 
 ## Predict and score
 
-The prediction YAML files in the archive point to a top-3 data directory, whereas the included processed splits are top-5. The command below explicitly selects the top-5 data, the trained adapter, and the cutoff used by the bundle's top-5 checkpoint scripts. It uses greedy generation. Set `ADAPTER` to the adapter directory selected on the validation split for the run you want to score.
+The prediction configurations use the same top-5 demonstration-augmented datasets as those used during training. We adopt greedy decoding for emotion label generation.
 
 ```bash
 ADAPTER="$RUN_DIR"            # or "$RUN_DIR/checkpoint-<step>"
